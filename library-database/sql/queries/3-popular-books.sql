@@ -1,0 +1,2 @@
+-- book_id of books borrowed more than once, with the number of loans.
+-- Columns: book_id, loans

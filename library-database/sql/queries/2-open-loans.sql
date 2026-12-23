@@ -1,0 +1,2 @@
+-- Loans that are not returned yet, oldest first.
+-- Columns: id, borrowed_on

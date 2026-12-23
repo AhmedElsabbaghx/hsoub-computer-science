@@ -1,0 +1,2 @@
+-- Number of titles and total copies in each genre, ordered by genre.
+-- Columns: genre, titles, copies

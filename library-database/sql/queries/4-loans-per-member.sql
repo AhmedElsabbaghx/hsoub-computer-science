@@ -1,0 +1,3 @@
+-- Every member with their number of loans, INCLUDING members with zero.
+-- Most loans first, then by name.
+-- Columns: name, loans

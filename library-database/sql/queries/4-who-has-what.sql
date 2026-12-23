@@ -1,0 +1,2 @@
+-- Who has which book right now, ordered by member name.
+-- Columns: name, title
