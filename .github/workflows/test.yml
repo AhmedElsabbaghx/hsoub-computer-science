@@ -1,0 +1,80 @@
+name: Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  expenses:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js-expense-tracker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm test
+
+  library:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: library-database
+    services:
+      mongodb:
+        image: mongo:8
+        ports: ["27017:27017"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm test
+      - name: SQL and MongoDB together
+        run: |
+          npm run setup
+          npm run reviews
+          npm run book -- 1 | tee book.txt
+          grep -q "1 of 2 copies available" book.txt
+          grep -q "5/5  Mona" book.txt
+          grep -q "4/5  Omar" book.txt
+
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: linux-server-backup
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/*.sh test/*.sh
+      - run: bash test/test-backup.sh
+      - name: Set up the server twice
+        run: |
+          sudo bash scripts/setup-server.sh
+          sudo bash scripts/setup-server.sh
+      - name: The site is served
+        run: curl -fsS http://localhost/ | diff - sample-site/index.html
+      - name: Owner and permissions
+        run: |
+          test "$(stat -c '%U:%G %a' /var/www/practice)" = "deploy:webteam 755"
+          if sudo -u nobody touch /var/www/practice/x; then exit 1; fi
+      - name: Scheduled backup command, then a full restore
+        run: |
+          command="$(sed 's/^0 3 \* \* \* root //' /etc/cron.d/practice-backup)"
+          sudo bash -c "$command"
+          archive="$(sudo find /var/backups/practice -name 'backup-*.tar.gz')"
+          sudo find /var/www/practice -mindepth 1 -delete
+          sudo bash scripts/restore.sh "$archive" /var/www/practice
+          curl -fsS http://localhost/ | diff - sample-site/index.html
+      - name: Report
+        run: |
+          bash scripts/report.sh | tee report.txt
+          grep -qx "running" report.txt
+          sudo systemctl stop nginx
+          bash scripts/report.sh | grep -qx "NOT running"
