@@ -1,2 +1,6 @@
--- book_id of books borrowed more than once, with the number of loans.
--- Columns: book_id, loans
+-- Books borrowed more than once.
+SELECT book_id, COUNT(*) AS loans
+FROM loans
+GROUP BY book_id
+HAVING COUNT(*) > 1
+ORDER BY loans DESC;

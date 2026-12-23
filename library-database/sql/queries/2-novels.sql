@@ -1,2 +1,5 @@
 -- Titles of all novels, in alphabetical order.
--- Columns: title
+SELECT title
+FROM books
+WHERE genre = 'novel'
+ORDER BY title;

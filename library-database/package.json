@@ -5,6 +5,11 @@
   "type": "module",
   "scripts": {
     "setup": "node src/setup.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "book": "node src/book.js",
+    "reviews": "node src/setup-reviews.js"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0"
   }
 }

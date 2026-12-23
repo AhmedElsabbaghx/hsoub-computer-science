@@ -5,89 +5,95 @@ export const CATEGORIES = ['food', 'transport', 'study', 'fun', 'other'];
 
 // ---- Operators ----
 
-// remaining(1000, 250) -> 750
 export function remaining(budget, spent) {
-  throw new Error('TODO: remaining');
+  return budget - spent;
 }
 
 // Percent of the budget that is spent, rounded to a whole number.
-// spentPercent(1000, 255) -> 26
 export function spentPercent(budget, spent) {
-  throw new Error('TODO: spentPercent');
+  return Math.round((spent / budget) * 100);
 }
 
 // ---- Control flow ----
 
-// Under 50 -> 'small', from 50 up to and including 500 -> 'medium', over 500 -> 'large'
+// Under 50 is small, from 50 to 500 is medium, over 500 is large.
 export function sizeOf(amount) {
-  throw new Error('TODO: sizeOf');
+  if (amount < 50) return 'small';
+  if (amount <= 500) return 'medium';
+  return 'large';
 }
 
-// Sum of the amounts. sumAmounts([10, 20]) -> 30, sumAmounts([]) -> 0
 export function sumAmounts(amounts) {
-  throw new Error('TODO: sumAmounts');
+  let total = 0;
+  for (const amount of amounts) total += amount;
+  return total;
 }
 
 // ---- Functions ----
 
-// formatMoney(85) -> '85.00 EGP'. The currency can be changed: formatMoney(5, 'USD') -> '5.00 USD'
-export function formatMoney(amount, currency) {
-  throw new Error('TODO: formatMoney');
+export function formatMoney(amount, currency = 'EGP') {
+  return `${amount.toFixed(2)} ${currency}`;
 }
 
-// Returns a function that checks whether an amount is over the limit.
-// const over100 = makeLimitChecker(100); over100(150) -> true; over100(100) -> false
+// const over100 = makeLimitChecker(100); over100(150) -> true
 export function makeLimitChecker(limit) {
-  throw new Error('TODO: makeLimitChecker');
+  return (amount) => amount > limit;
 }
 
 // ---- Arrays ----
 
 // New array with the expense at the end; the original stays unchanged.
 export function addExpense(expenses, expense) {
-  throw new Error('TODO: addExpense');
+  return [...expenses, expense];
 }
 
 export function filterByCategory(expenses, category) {
-  throw new Error('TODO: filterByCategory');
+  return expenses.filter((expense) => expense.category === category);
 }
 
 // Most expensive first; the original stays unchanged.
 export function sortByAmount(expenses) {
-  throw new Error('TODO: sortByAmount');
+  return expenses.toSorted((a, b) => b.amount - a.amount);
 }
 
 // ---- Objects ----
 
-// { title, amount, category, date }; category defaults to 'other'.
-export function createExpense({ title, amount, category, date }) {
-  throw new Error('TODO: createExpense');
+export function createExpense({ title, amount, category = 'other', date }) {
+  return { title, amount, category, date };
 }
 
 // totalsByCategory(list) -> { food: 120, study: 300 }  (only categories that appear)
 export function totalsByCategory(expenses) {
-  throw new Error('TODO: totalsByCategory');
+  const totals = {};
+  for (const { category, amount } of expenses) {
+    totals[category] = (totals[category] ?? 0) + amount;
+  }
+  return totals;
 }
 
 // ---- General tools (strings, dates, numbers) ----
 
-// A Date -> 'YYYY-MM-DD' in local time. toDateText(new Date(2026, 0, 5)) -> '2026-01-05'
+// A Date -> 'YYYY-MM-DD' in local time.
 export function toDateText(date) {
-  throw new Error('TODO: toDateText');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
 }
 
 // Expenses of one month: filterByMonth(list, '2026-12')
 export function filterByMonth(expenses, month) {
-  throw new Error('TODO: filterByMonth');
+  return expenses.filter((expense) => expense.date.startsWith(month));
 }
 
 // ---- Errors ----
 
-// Throws an Error when:
-// - title is empty or only spaces
-// - amount is not a finite number above zero
-// - category is not in CATEGORIES
-// Otherwise returns the expense unchanged.
+// Returns the expense unchanged, or throws an Error that says what is wrong.
 export function validateExpense(expense) {
-  throw new Error('TODO: validateExpense');
+  const { title, amount, category } = expense;
+  if (!title?.trim()) throw new Error('The title is required.');
+  if (!Number.isFinite(amount) || amount <= 0) throw new Error('The amount must be a number above zero.');
+  if (!CATEGORIES.includes(category)) {
+    throw new Error(`Unknown category "${category}". Use one of: ${CATEGORIES.join(', ')}.`);
+  }
+  return expense;
 }

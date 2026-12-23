@@ -4,13 +4,20 @@ Practice project for the "Introduction to Computer Science" track: a maze game i
 The player collects five computer parts (CPU, RAM, storage, power supply, screen), learns what
 each one does, and reaches the door before time runs out. Two levels.
 
-**Status:** artwork ready; game not built yet.
+**Status:** done.
 
 ## Files
-- `PLAN.md` – features and sprite positions.
 - `assets/` – mazes, player, door and parts as SVG.
 - `make_assets.py` – redraws the assets (only needed to change them).
-- `output/` – the finished `maze-game.sb3`.
+- `output/maze-game.sb3` – the game.
 
 ## How to run
-Load `output/maze-game.sb3` in https://scratch.mit.edu/projects/editor/ once it is built.
+Open https://scratch.mit.edu/projects/editor/, choose File → Load from your computer, and pick
+`output/maze-game.sb3`. Press the green flag and move with the arrow keys.
+
+## Rules
+- 10 points for each part, plus one point for every second left at the end.
+- 60 seconds for level 1, 45 seconds for level 2.
+- The door opens only after all five parts are collected.
+
+![The game](previews/game.png)
