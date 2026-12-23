@@ -3,7 +3,7 @@
 Practice project for the "Databases" track: a small library with books, members and loans in SQL,
 used from Node.js, plus book reviews in MongoDB (NoSQL).
 
-**Status:** done; the MongoDB part has unit tests only and still needs a run against a real server.
+**Status:** done; tested against a real MongoDB server.
 
 ## Files
 - `sql/schema.sql` – the tables. `sql/seed.sql` – sample data. `sql/queries/` – one file per question.

@@ -1,5 +1,7 @@
 # حسوب: علوم الحاسب
 
+[![Tests](https://github.com/AhmedElsabbaghx/hsoub-computer-science/actions/workflows/test.yml/badge.svg)](https://github.com/AhmedElsabbaghx/hsoub-computer-science/actions/workflows/test.yml)
+
 مشاريع عملية على مسارات دورة علوم الحاسوب من أكاديمية حسوب، مشروع واحد لكل مسار.
 المشاريع دي تدريب شخصي، ومش تابعة لأكاديمية حسوب رسميًا.
 
@@ -12,6 +14,7 @@
 
 ## المحتوى
 كل مشروع فيه ملف `README.md` بمحتواه وطريقة تشغيله.
+الاختبارات بتشتغل تلقائيًا مع كل تعديل، على Ubuntu وخادم MongoDB فعلي.
 
 ![لعبة المتاهة](scratch-maze-game/previews/game.png)
 

@@ -3,7 +3,7 @@
 Practice project for the "Operating Systems and Linux" track: Bash scripts that set up a small
 Linux web server, back its site up, restore it, and report on its health.
 
-**Status:** scripts written; backup and restore tested, server setup and report not run on the VM yet.
+**Status:** done; setup, backup, restore and report tested on Ubuntu.
 
 ## Files
 - `scripts/setup-server.sh` – users, permissions, packages, nginx. Runs only inside the Linux VM.
